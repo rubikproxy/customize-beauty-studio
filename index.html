@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize — We Customize Your Hair | Professional Women's Bridal Studio</title>
+<meta name="description" content="Customize, a professional women's bridal studio where every look is made just for you. Book your appointment online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="pt" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+  <symbol id="flower" viewBox="-20 -32 40 34">
+    <use href="#pt" transform="rotate(-50)" fill="#dc2f3c"/><use href="#pt" transform="rotate(-25)" fill="#2c3b9c"/>
+    <use href="#pt" fill="#dc2f3c"/><use href="#pt" transform="rotate(25)" fill="#7a2f8f"/><use href="#pt" transform="rotate(50)" fill="#2c3b9c"/>
+  </symbol>
+</defs></svg>
+
+<div class="loader" id="loader">
+  <div class="loader-logo">
+    <img class="logo-img" src="assets/logo.png" alt="We Customize Your Hair — Professional Womens Bridal Studio" onerror="this.remove()">
+    <span class="wm"><small>We</small><b>C</b>ustomize<svg class="fl"><use href="#flower"/></svg><small>Your Hair</small></span>
+    <small class="tag">Professional Womens Bridal Studio</small>
+  </div>
+  <i></i>
+</div>
+<div class="bars"><i></i><i></i></div>
+<canvas id="dust"></canvas>
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <div class="isle" id="isle">
+    <div class="isle-bar">
+      <a href="#home" class="isle-logo" aria-label="Customize, home">
+        <span class="isle-mark">
+          <svg class="isle-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><circle id="navRing" cx="22" cy="22" r="20" pathLength="100"/></svg>
+          <svg class="isle-flower" aria-hidden="true"><use href="#flower"/></svg>
+        </span>
+        <span class="wm"><b>C</b>ustomize</span>
+      </a>
+
+      <nav class="isle-links" id="navLinks" aria-label="Primary">
+        <span class="isle-lens" id="navLens" aria-hidden="true"></span>
+        <a href="#services" id="navServices" aria-expanded="false" aria-controls="navPanel">Services<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></a>
+        <a href="#experience">Experience</a>
+        <a href="#bridal">Bridal</a>
+        <a href="#book">Contact</a>
+      </nav>
+
+      <div class="isle-end">
+        <a href="#book" class="isle-cta"><span>Book Now</span><i aria-hidden="true">↗</i></a>
+        <button type="button" class="isle-burger" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><i></i><i></i></button>
+      </div>
+    </div>
+
+    <div class="isle-panel" id="navPanel">
+      <div class="isle-panel-clip">
+        <div class="isle-panel-grid">
+          <div class="isle-svc">
+            <a href="#services" style="--i:0"><b>Hair Studio</b><span>₹499+</span><small>Cuts, colour and styling</small></a>
+            <a href="#services" style="--i:1"><b>Skin &amp; Facials</b><span>₹799+</span><small>Glow rituals for your skin</small></a>
+            <a href="#services" style="--i:2"><b>Bridal Couture</b><span>On request</span><small>Trials, makeup, hair, draping</small></a>
+            <a href="#services" style="--i:3"><b>Nails &amp; Art</b><span>₹399+</span><small>Manicure, pedicure, nail art</small></a>
+            <a href="#services" style="--i:4"><b>Makeup</b><span>₹1,499+</span><small>Party and festive looks</small></a>
+            <a href="#services" style="--i:5"><b>Spa Rituals</b><span>₹999+</span><small>Slow, quiet pampering</small></a>
+          </div>
+          <a href="#bridal" class="isle-feature" style="--i:6">
+            <small>Bridal studio</small>
+            <b>Your <em>Big Day</em></b>
+            <span>Plan my bridal look ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="navmenu" id="navMenu" data-lenis-prevent inert>
+  <nav aria-label="Mobile">
+    <a href="#services" style="--i:0"><small>01</small><span>Services</span></a>
+    <a href="#experience" style="--i:1"><small>02</small><span>Experience</span></a>
+    <a href="#bridal" style="--i:2"><small>03</small><span><em>Bridal</em></span></a>
+    <a href="#book" style="--i:3"><small>04</small><span>Contact</span></a>
+  </nav>
+  <div class="navmenu-foot" style="--i:4">
+    <a href="#book" class="navmenu-cta">Book an appointment ↗</a>
+    <p>Vellore, Tamil Nadu · Daily 10 AM – 8 PM</p>
+  </div>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+  <div class="hero-inner">
+    <p class="eyebrow reveal">Women's Salon &amp; Beauty Studio</p>
+    <h1>
+      <span class="line"><span>Beauty,</span></span>
+      <span class="line"><span><em>made</em> for you.</span></span>
+    </h1>
+    <p class="lead reveal">Every face, every story, every occasion is different. So we never copy a look. We craft yours.</p>
+    <div class="cta reveal">
+      <a href="#book" class="btn">Book an Appointment</a>
+      <a href="#services" class="btn ghost">Explore Services</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint"><span></span>Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="track">
+  <span>Hair Styling</span><span>✦</span><span>Skin &amp; Facials</span><span>✦</span><span>Bridal Makeup</span><span>✦</span><span>Nail Art</span><span>✦</span><span>Spa Rituals</span><span>✦</span>
+  <span>Hair Styling</span><span>✦</span><span>Skin &amp; Facials</span><span>✦</span><span>Bridal Makeup</span><span>✦</span><span>Nail Art</span><span>✦</span><span>Spa Rituals</span><span>✦</span>
+</div></div>
+
+<section class="stats">
+  <div><b data-n="1000" data-s="+">0</b><span>Happy clients</span></div>
+  <div><b data-n="15" data-s="+">0</b><span>Beauty services</span></div>
+  <div><b data-n="30" data-s=" sec">0</b><span>To book online</span></div>
+  <div><b data-n="100" data-s="%">0</b><span>Personalised looks</span></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="head">
+    <p class="eyebrow">What we do</p>
+    <h2>Our signature <em>services</em></h2>
+  </div>
+  <div class="grid">
+    <article class="card tilt"><span class="num">01</span><h3>Hair Studio</h3><p>Cuts, colour, smoothing and styling shaped around your face and lifestyle.</p><span class="more">From ₹499 →</span></article>
+    <article class="card tilt"><span class="num">02</span><h3>Skin &amp; Facials</h3><p>Glow rituals and advanced treatments chosen for your skin type.</p><span class="more">From ₹799 →</span></article>
+    <article class="card tilt"><span class="num">03</span><h3>Bridal Couture</h3><p>Complete bridal looks with trials, makeup, hair and draping.</p><span class="more">On request →</span></article>
+    <article class="card tilt"><span class="num">04</span><h3>Nails &amp; Art</h3><p>Manicure, pedicure and custom nail art, hygienic and detailed.</p><span class="more">From ₹399 →</span></article>
+    <article class="card tilt"><span class="num">05</span><h3>Makeup</h3><p>Party, festive and everyday makeup that still feels like you.</p><span class="more">From ₹1,499 →</span></article>
+    <article class="card tilt"><span class="num">06</span><h3>Spa Rituals</h3><p>Slow, quiet pampering to reset body and mind.</p><span class="more">From ₹999 →</span></article>
+  </div>
+</section>
+
+<!-- EXPERIENCE (pinned scroll story) -->
+<section class="experience" id="experience">
+  <div class="pin">
+    <div class="exp-bg"></div>
+    <div class="exp-text">
+      <p class="eyebrow">The Customize way</p>
+      <h2 id="story">
+        <span>We listen first.</span>
+        <span>We design your look.</span>
+        <span>We perfect every detail.</span>
+        <span>You walk out glowing.</span>
+      </h2>
+    </div>
+    <div class="ghost" id="ghost">01</div>
+    <div class="exp-steps"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- BRIDAL -->
+<section class="bridal" id="bridal">
+  <div class="bridal-visual fade">
+    <svg class="badge" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">BRIDAL ✦ MAKEUP ✦ HAIR ✦ DRAPING ✦ </textPath></text></svg>
+    <div class="arch"><div class="arch-in"><span>Your<br><em>Big Day</em></span></div></div>
+  </div>
+  <div class="bridal-copy">
+    <p class="eyebrow">Bridal</p>
+    <h2>A look as <em>unique</em> as your story</h2>
+    <p class="fade">From the first trial to the final touch-up, we plan every detail with you, so your wedding morning feels calm and your photos last forever.</p>
+    <ul class="fade"><li>Personal bridal consultation</li><li>Trial look before the day</li><li>Makeup, hair and draping</li><li>Family and bridesmaid packages</li></ul>
+    <a href="#book" class="btn fade">Plan My Bridal Look</a>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <div class="book-box fade">
+    <div>
+      <p class="eyebrow">No more phone calls</p>
+      <h2>Book your slot <em>online</em></h2>
+      <p>Pick a service, choose a time, done. Or scan the QR code at the salon and book from your phone in seconds.</p>
+      <a href="#" class="btn">Book Appointment</a>
+    </div>
+    <div class="qr"><div class="qr-box"><div class="qr-grid"></div></div><small>Scan to book</small></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sf" id="sf">
+  <div class="sf-stage">
+    <svg class="sf-bloom" viewBox="-34 -33 68 35" aria-hidden="true">
+      <path data-r="-80" fill="#dc2f3c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+      <path data-r="80" fill="#2c3b9c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+      <path data-r="-54" fill="#2c3b9c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+      <path data-r="54" fill="#dc2f3c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+      <path data-r="-27" fill="#dc2f3c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+      <path data-r="27" fill="#7a2f8f" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+      <path data-r="0" fill="#a8318f" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+    </svg>
+
+    <p class="eyebrow">Your next scene starts here</p>
+    <h2 class="sf-title">
+      <span class="sf-line">We customize your</span>
+      <span class="sf-rotor" aria-hidden="true"><em>hair.</em><em>skin.</em><em>bridal look.</em><em>nails.</em><em>glow.</em></span>
+      <span class="sf-sr">hair, skin, bridal look, nails and glow.</span>
+    </h2>
+    <p class="sf-sub">A professional women's bridal studio where every look is made just for you.</p>
+    <div class="sf-actions">
+      <a href="#book" class="sf-cta">Book your visit <i aria-hidden="true">↗</i></a>
+      <a href="#bridal" class="sf-alt">Plan a bridal look</a>
+    </div>
+  </div>
+
+  <div class="sf-credits">
+    <div class="sf-col">
+      <h3>Studio</h3>
+      <p>Vellore, Tamil Nadu</p>
+      <a class="sf-roll" href="https://www.google.com/maps/search/?api=1&amp;query=Customize+Womens+Salon+Vellore" target="_blank" rel="noopener"><span data-t="Get directions ↗">Get directions ↗</span></a>
+    </div>
+    <div class="sf-col">
+      <h3>Hours · <span id="sfClock">--:--</span></h3>
+      <p class="sf-status"><i class="sf-dot" id="sfDot"></i><span id="sfOpen">Checking…</span></p>
+      <p class="sf-muted">Daily · 10 AM – 8 PM</p>
+    </div>
+    <nav class="sf-col sf-nav" aria-label="Footer">
+      <h3>Explore</h3>
+      <div>
+        <a class="sf-roll" href="#services"><span data-t="Services">Services</span></a>
+        <a class="sf-roll" href="#experience"><span data-t="Experience">Experience</span></a>
+        <a class="sf-roll" href="#bridal"><span data-t="Bridal">Bridal</span></a>
+        <a class="sf-roll" href="#book"><span data-t="Contact">Contact</span></a>
+      </div>
+    </nav>
+    <div class="sf-col">
+      <h3>Follow</h3>
+      <a class="sf-roll" href="https://www.instagram.com/" target="_blank" rel="noopener"><span data-t="Instagram ↗">Instagram ↗</span></a>
+      <a class="sf-roll" href="#book"><span data-t="WhatsApp ↗">WhatsApp ↗</span></a>
+    </div>
+  </div>
+
+  <svg class="sf-word" viewBox="0 6 1000 164" aria-hidden="true">
+    <defs>
+      <linearGradient id="sfGrad" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#ff4d5c"/><stop offset=".5" stop-color="#b04ccc"/><stop offset="1" stop-color="#5b73f0"/>
+      </linearGradient>
+      <radialGradient id="sfSpotG">
+        <stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="sfMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="215">
+        <circle id="sfSpot" cx="500" cy="110" r="210" fill="url(#sfSpotG)"/>
+      </mask>
+    </defs>
+    <text class="sf-w-base" x="500" y="162" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs">Customize</text>
+    <text class="sf-w-lit" x="500" y="162" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs" mask="url(#sfMask)">Customize</text>
+  </svg>
+
+  <div class="sf-bottom">
+    <small>© <span id="sfYear">2026</span> Customize. All rights reserved.</small>
+    <small>Professional Women's Bridal Studio</small>
+    <a href="#home" class="sf-top">Replay from the top <i aria-hidden="true">↑</i></a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
