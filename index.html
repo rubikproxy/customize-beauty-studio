@@ -95,7 +95,27 @@
 <main id="main">
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <!-- cinematic light: drifting colour mesh, light shafts, bokeh depth layers, lens flare, vignette -->
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hb-mesh" data-depth="30"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i></div>
+    <div class="hb-rays"></div>
+    <div class="hb-bokeh far" data-depth="22">
+      <i style="--x:6%;--y:68%;--s:90px;--c:255,190,205;--t:15s;--d:-2s"></i>
+      <i style="--x:38%;--y:10%;--s:60px;--c:200,170,255;--t:13s;--d:-7s"></i>
+      <i style="--x:55%;--y:82%;--s:110px;--c:255,170,190;--t:17s;--d:-4s"></i>
+      <i style="--x:93%;--y:66%;--s:80px;--c:160,175,255;--t:14s;--d:-9s"></i>
+    </div>
+    <div class="hb-bokeh mid" data-depth="42">
+      <i style="--x:24%;--y:36%;--s:34px;--c:255,215,225;--t:11s;--d:-3s"></i>
+      <i style="--x:66%;--y:20%;--s:44px;--c:255,200,215;--t:12s;--d:-6s"></i>
+      <i style="--x:84%;--y:90%;--s:38px;--c:210,185,255;--t:10s;--d:-1s"></i>
+    </div>
+    <div class="hb-bokeh near" data-depth="76">
+      <i style="--x:47%;--y:58%;--s:150px;--c:255,160,180;--t:19s;--d:-5s"></i>
+      <i style="--x:80%;--y:4%;--s:120px;--c:255,190,170;--t:21s;--d:-10s"></i>
+    </div>
+  </div>
+  <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
   <div class="hero-inner">
     <p class="eyebrow reveal">Women's Salon &amp; Beauty Studio</p>
@@ -110,6 +130,44 @@
     </div>
   </div>
 
+  <!-- glass arch window onto the logo lotus, with floating glass cards -->
+  <div class="hero-visual" aria-hidden="true">
+    <div class="lyr" style="--z:1" data-depth="34">
+      <svg class="hv-bloom" viewBox="-34 -33 68 35">
+        <path data-r="-80" fill="#dc2f3c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+        <path data-r="80" fill="#2c3b9c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+        <path data-r="-54" fill="#2c3b9c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+        <path data-r="54" fill="#dc2f3c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+        <path data-r="-27" fill="#dc2f3c" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+        <path data-r="27" fill="#7a2f8f" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+        <path data-r="0" fill="#a8318f" d="M0 0C-7-8-4-20 0-30C4-20 7-8 0 0Z"/>
+      </svg>
+    </div>
+    <div class="lyr" style="--z:2" data-depth="14">
+      <div class="hv-arch">
+        <div class="hv-arch-in">
+          <div class="hv-cap"><small>Now showing</small><b><em>You</em>.</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="lyr" style="--z:5" data-depth="20"><div class="hv-flare"></div></div>
+    <div class="lyr" style="--z:6" data-depth="52">
+      <div class="hv-chip c1"><b>1000+</b><small>Happy<br>clients</small></div>
+      <div class="hv-chip c2" style="animation-delay:-2.5s"><b>30<span>s</span></b><small>To book<br>online</small></div>
+      <div class="hv-chip c3" style="animation-delay:-4.5s"><i class="hv-dot" id="hvDot"></i><small id="hvOpen">Daily · 10 AM – 8 PM</small></div>
+    </div>
+    <div class="lyr" style="--z:6" data-depth="76">
+      <div class="hv-badge">
+        <svg viewBox="0 0 200 200">
+          <defs><path id="hcirc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <g class="spin"><text><textPath href="#hcirc">HAIR ✦ SKIN ✦ BRIDAL ✦ NAILS ✦ SPA ✦ </textPath></text></g>
+          <use href="#flower" x="78" y="80" width="44" height="38"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-meta" aria-hidden="true"><span>Scene 01</span><i></i><span>Vellore, Tamil Nadu</span></div>
   <div class="scroll-hint"><span></span>Scroll</div>
 </section>
 

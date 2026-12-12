@@ -36,17 +36,23 @@ document.querySelectorAll('.head h2,.bridal h2,.book h2').forEach(splitWords);
 gsap.set('.card', { opacity: 0 });
 window.addEventListener('load', () => {
   const tl = gsap.timeline();
+  const petals = gsap.utils.toArray('.hv-bloom path');
+  gsap.set(petals, { svgOrigin: '0 0' });
   tl.to('#loader', { yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.6 })
     .to('.bars i', { height: 0, duration: 1.8, ease: 'power3.inOut' }, '-=0.4')
-    .from('.hero h1 .line > span', { yPercent: 110, rotate: 3, duration: 1.3, stagger: 0.15, ease: 'power4.out' }, '-=1.4')
-    .from('.hero .reveal', { y: 30, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, '-=0.9')
-    .from('.nav', { y: -60, opacity: 0, duration: 0.8 }, '-=0.8');
+    // camera push-in: the whole scene settles as the letterbox opens
+    .from('.hero-bg', { scale: 1.22, duration: 3.2, ease: 'power3.out' }, '-=1.6')
+    .from('.hb-rays', { opacity: 0, duration: 2.6, ease: 'power2.out' }, '<')
+    .from('.hero h1 .line > span', { yPercent: 110, rotate: 3, filter: 'blur(14px)', clearProps: 'filter', duration: 1.4, stagger: 0.15, ease: 'power4.out' }, '-=2.6')
+    .from('.hero .reveal', { y: 30, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, '-=1.1')
+    // glass arch rises, the logo lotus blooms behind it, cards drift in
+    .from('.hv-arch', { y: 90, opacity: 0, scale: 0.92, duration: 1.7, ease: 'power4.out' }, '-=2.1')
+    .fromTo(petals, { rotation: 0, scale: 0.3 }, { rotation: (i, el) => +el.dataset.r, scale: 1, duration: 2.4, stagger: 0.07, ease: 'power3.out' }, '<0.1')
+    .from('.hv-chip', { y: 36, opacity: 0, scale: 0.9, duration: 1, stagger: 0.14, ease: 'power3.out' }, '-=1.2')
+    .from('.hv-badge', { scale: 0.4, rotation: -120, opacity: 0, duration: 1.4, ease: 'back.out(1.4)' }, '<0.2')
+    .from('.hud i, .hero-meta', { opacity: 0, duration: 1.2, stagger: 0.08 }, '-=1.2')
+    .from('.nav', { y: -60, opacity: 0, duration: 0.8 }, '-=2.4');
 });
-
-/* Ambient breathing glow */
-gsap.to('.o1', { scale: 1.25, duration: 7, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-gsap.to('.o2', { scale: 1.35, duration: 9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-gsap.to('.o3', { scale: 0.7, opacity: 0.4, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
 
 /* ---------- Navigation: island, scroll ring, gliding lens, mega panel, mobile menu ---------- */
 (() => {
@@ -56,7 +62,7 @@ gsap.to('.o3', { scale: 0.7, opacity: 0.4, duration: 5, yoyo: true, repeat: -1, 
   const burger = document.getElementById('navBurger'), menu = document.getElementById('navMenu');
   const anchors = [...links.querySelectorAll('a')];
   const sections = anchors.map(a => document.querySelector(a.getAttribute('href')));
-  const darkAreas = [...document.querySelectorAll('.marquee,.experience,.book-box,.sf')];
+  const darkAreas = [...document.querySelectorAll('.hero,.marquee,.experience,.book-box,.sf')];
   let active = null, hovered = null, closeTimer, openedAt = 0;
 
   // the lens sits under the hovered link, otherwise under the section being read
@@ -140,15 +146,42 @@ gsap.to('.o3', { scale: 0.7, opacity: 0.4, duration: 5, yoyo: true, repeat: -1, 
   matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches && menuOpen()) setMenu(false); });
 })();
 
-/* ---------- Hero parallax ---------- */
-document.querySelector('.hero').addEventListener('mousemove', e => {
-  const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-  gsap.to('.orb', { x: x * 70, y: y * 70, duration: 1.4, ease: 'power2.out' });
-});
-gsap.to('.hero-inner', { yPercent: 25, opacity: 0.2, ease: 'none',
-  scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-gsap.to('.orb', { yPercent: 40, ease: 'none',
-  scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+/* ---------- Hero: depth parallax, scroll push, live status ---------- */
+(() => {
+  const hero = document.querySelector('.hero');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const trig = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+
+  // scrolling: the copy drifts away, the arch rises, the light pushes in
+  gsap.to('.hero-inner', { yPercent: 18, opacity: 0.15, ease: 'none', scrollTrigger: trig });
+  gsap.to('.hero-visual', { yPercent: -8, ease: 'none', scrollTrigger: trig });
+  gsap.to('.hb-mesh', { scale: 1.2, yPercent: 10, ease: 'none', scrollTrigger: trig });
+
+  // pointer: every [data-depth] layer slides by its own amount
+  if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const layers = gsap.utils.toArray('[data-depth]', hero).map(el => ({
+      d: +el.dataset.depth,
+      x: gsap.quickTo(el, 'x', { duration: 1.3, ease: 'power3.out' }),
+      y: gsap.quickTo(el, 'y', { duration: 1.3, ease: 'power3.out' })
+    }));
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+      layers.forEach(l => { l.x(-nx * l.d); l.y(-ny * l.d); });
+    });
+    hero.addEventListener('pointerleave', () => layers.forEach(l => { l.x(0); l.y(0); }));
+  }
+
+  // live opening status on the glass card
+  const dot = document.getElementById('hvDot'), txt = document.getElementById('hvOpen');
+  function status() {
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+    const h = now.getHours() + now.getMinutes() / 60, open = h >= 10 && h < 20;
+    dot.classList.toggle('open', open);
+    txt.textContent = open ? 'Open now · closes 8 PM' : 'Closed · opens 10 AM';
+  }
+  status(); setInterval(status, 60000);
+})();
 
 /* ---------- Floating dust (reacts to scroll speed) ---------- */
 const cv = document.getElementById('dust'), cx = cv.getContext('2d');
@@ -296,9 +329,7 @@ gsap.fromTo('.arch-in span', { scale: 0.8 }, { scale: 1.05, ease: 'none',
     // 5. spotlight on the wordmark: sweeps by itself, follows the pointer when there is one
     const sweep = gsap.fromTo(spot, { attr: { cx: 80 } }, { attr: { cx: 920 }, duration: 4.5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     sf.addEventListener('pointermove', e => {
-      const r = sf.getBoundingClientRect(), w = word.getBoundingClientRect();
-      sf.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      sf.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      const w = word.getBoundingClientRect();
       sweep.pause();
       gsap.to(spot, { attr: { cx: (e.clientX - w.left) / w.width * 1000 }, duration: 0.5, overwrite: 'auto' });
     });
