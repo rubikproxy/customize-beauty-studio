@@ -210,14 +210,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05}
 .hv-arch{position:absolute;inset:0;padding:10px;border-radius:300px 300px 24px 24px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 50px 90px -40px rgba(0,0,0,.9),0 0 120px -30px rgba(220,47,60,.5)}
 .hv-arch-in{position:relative;overflow:hidden;width:100%;height:100%;border-radius:290px 290px 16px 16px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 40%,rgba(7,7,11,.35))}
 .hv-arch-in::before{content:"";position:absolute;inset:7% 7% 5%;border:1px solid rgba(255,255,255,.16);border-radius:300px 300px 12px 12px}
-.hv-arch-in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 8s ease-in-out infinite 3s}
-@keyframes sheen{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
 .hv-cap{position:absolute;left:0;right:0;bottom:7%;z-index:1;text-align:center;color:#fff}
 .hv-cap small{display:block;margin-bottom:.35rem;font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 .hv-cap b{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1}
 .hv-cap em{background-image:linear-gradient(90deg,#ff8a93,#d79bff,#9fb0ff,#ff8a93)}
-.hv-flare{position:absolute;left:-45%;right:-45%;top:34%;height:3px;mix-blend-mode:screen;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,150,170,.5) 30%,#fff 50%,rgba(150,140,255,.5) 70%,transparent);box-shadow:0 0 22px 4px rgba(255,120,150,.45),0 0 90px 14px rgba(140,110,255,.28);animation:flare 11s ease-in-out infinite 3.5s}
-@keyframes flare{0%,100%{opacity:0;transform:scaleX(.3)}35%,55%{opacity:.75;transform:scaleX(1)}}
 .hv-chip{position:absolute;display:flex;align-items:center;gap:.8rem;padding:.8rem 1.15rem .8rem .95rem;border-radius:20px;color:#fff;white-space:nowrap;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 22px 40px -22px rgba(0,0,0,.8);animation:bob 7s ease-in-out infinite}
 .hv-chip b{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1}
 .hv-chip b span{font-size:1.1rem;margin-left:.1em}
@@ -231,8 +227,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05}
 .hv-badge{position:absolute;right:-10%;bottom:-3%;width:clamp(96px,9vw,132px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 40px -20px rgba(0,0,0,.8)}
 .hv-badge svg{display:block;width:100%;height:100%;overflow:visible}
 .hv-badge text{font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:4px;fill:rgba(255,255,255,.88)}
-.hv-badge .spin{transform-origin:100px 100px;animation:spin 26s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
 
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;gap:3.2rem;padding:7rem 6vw 4.5rem}
